@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check ownership
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Users collection - read only, writes via Functions
+    match /users/{userId} {
+      allow read: if isOwner(resource.data.firebaseUid);
+      allow write: if false; // All writes via Functions only
+    }
+
+    // Goals collection - read only, writes via Functions
+    match /goals/{goalId} {
+      allow read: if isOwner(resource.data.firebaseUid);
+      allow write: if false; // All writes via Functions only
+    }
+
+    // Entries collection - read only, writes via Functions
+    match /entries/{entryId} {
+      allow read: if isOwner(resource.data.firebaseUid);
+      allow write: if false; // All writes via Functions only
+    }
+
+    // Milestones collection - read only, writes via Functions
+    match /milestones/{milestoneId} {
+      allow read: if isOwner(resource.data.firebaseUid);
+      allow write: if false; // All writes via Functions only
+    }
+
+    // Snapshots collection - read only, writes via Functions
+    match /snapshots/{snapshotId} {
+      allow read: if isOwner(resource.data.firebaseUid);
+      allow write: if false; // All writes via Functions only
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

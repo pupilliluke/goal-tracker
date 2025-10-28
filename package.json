@@ -1,0 +1,22 @@
+{
+  "name": "goal-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Goal tracking system with weekly updates and trend analysis",
+  "workspaces": [
+    "frontend",
+    "functions"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=functions",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "functions:dev": "npm run dev --workspace=functions",
+    "functions:deploy": "npm run deploy --workspace=functions"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  }
+}
